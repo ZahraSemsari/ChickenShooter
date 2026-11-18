@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 490f85b8840b7274c938833dceb1e19b, type: 3}
+  m_Name: Level3_Data
+  m_EditorClassIdentifier: Assembly-CSharp::LevelDataSO
+  levelNumber: 3
+  sceneName: Level3
+  environmentTheme: 2
+  backgroundMusic: {fileID: 0}
+  waves:
+  - {fileID: 11400000, guid: bd95bfae1cff15f468e2881877467c8e, type: 2}
+  - {fileID: 11400000, guid: c6bcdda92d04f924b94403586faa1caa, type: 2}
+  - {fileID: 11400000, guid: f2a87caa444aec044844aa6c7a4e1759, type: 2}
+  - {fileID: 11400000, guid: 0f4040dfd44d2ca43880cc5c90b7ac76, type: 2}
+  - {fileID: 11400000, guid: e7535d9b769ec2a4087cde09f7d2972e, type: 2}
+  - {fileID: 11400000, guid: bd95bfae1cff15f468e2881877467c8e, type: 2}
+  - {fileID: 11400000, guid: c6bcdda92d04f924b94403586faa1caa, type: 2}
+  - {fileID: 11400000, guid: f2a87caa444aec044844aa6c7a4e1759, type: 2}
+  - {fileID: 11400000, guid: 0f4040dfd44d2ca43880cc5c90b7ac76, type: 2}
+  - {fileID: 11400000, guid: bd95bfae1cff15f468e2881877467c8e, type: 2}

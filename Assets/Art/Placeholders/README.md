@@ -1,0 +1,1 @@
+Temporary Part 1 functional-test artwork. Chicken_Base_TEMP, Chicken_Armored_TEMP, Chicken_Cosmic_TEMP and Egg_TEMP are replaceable sprites, not final art. Stage-specific prefabs reference these sprites; gameplay does not depend on pixel data or sprite names. Replace SpriteRenderer references without editing runtime scripts.

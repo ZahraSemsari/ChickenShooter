@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3de01bce61bfc0b45a3156ffa78beb5b, type: 3}
+  m_Name: Weapon_Level_3
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
+  weaponName: Laser III
+  powerLevel: 3
+  weaponSprite: {fileID: 21300000, guid: 02f32293f24179c4b837eb888609464d, type: 3}
+  projectilePrefab: {fileID: 5120950718535346622, guid: 3d30888b3aea87a4da7043a6ad5afff7, type: 3}
+  damage: 10
+  projectileSpeed: 12
+  fireRate: 2
+  projectilePattern: 2
