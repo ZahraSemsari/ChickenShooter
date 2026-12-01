@@ -4,6 +4,10 @@ using System;
 public static class GameEvents
 {
     public static event Action<int> ScoreChanged;
+    public static event Action<int> FoodChanged;
+    public static event Action<GameCue, UnityEngine.Vector3> Cue;
+    public static void RaiseFoodChanged(int value) => FoodChanged?.Invoke(value);
+    public static void Play(GameCue cue, UnityEngine.Vector3 position) => Cue?.Invoke(cue, position);
 
     public static event Action<int> LivesChanged;
     public static event Action PlayerDamaged;

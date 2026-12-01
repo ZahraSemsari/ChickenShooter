@@ -8,13 +8,14 @@ public sealed class ChickenController : HealthTarget
     private Vector2 diveDirection;
     private GameObject eggPrefab;
     private GameObject giftPrefab;
+    private GameObject foodPrefab;
     private Transform player;
     private float entryProgress;
     private float eggAt;
     private float diveAt;
     public bool Diving { get; private set; }
     public bool InFormation => entryProgress >= 1 && !Diving;
-    public void Initialize(PoolService pool, WaveDataSO wave, Vector2 target, Transform targetPlayer, GameObject egg, GameObject gift)
+    public void Initialize(PoolService pool, WaveDataSO wave, Vector2 target, Transform targetPlayer, GameObject egg, GameObject gift, GameObject food = null)
     {
         ResetHealth(wave.EnemyHealth, pool);
         data = wave;
@@ -23,6 +24,7 @@ public sealed class ChickenController : HealthTarget
         player = targetPlayer;
         eggPrefab = egg;
         giftPrefab = gift;
+        foodPrefab = food;
         entryProgress = 0;
         Diving = false;
         eggAt = Time.time + Random.Range(0.5f, wave.EggThrowInterval);
@@ -64,12 +66,15 @@ public sealed class ChickenController : HealthTarget
         if (Time.time >= eggAt)
         {
             eggAt = Time.time + data.EggThrowInterval * Random.Range(1 - data.EggTimingVariation, 1 + data.EggTimingVariation);
+            GameEvents.Play(GameCue.Cluck, transform.position);
             Pool.Rent(eggPrefab, transform.position + Vector3.down * 0.4f, go => go.GetComponent<EggProjectile>().Initialize(Pool, data.EggSpeed));
         }
     }
     protected override void Defeated()
     {
         GameManager.Instance.AddScore(data.DefeatScore);
+        GameEvents.Play(GameCue.Feather, transform.position);
+        if (foodPrefab != null) Pool.Rent(foodPrefab, transform.position + Vector3.left * 0.15f);
         if (Random.value < data.GiftChance)
             Pool.Rent(giftPrefab, transform.position);
     }

@@ -15,7 +15,8 @@ MonoBehaviour:
   levelNumber: 3
   sceneName: Level3
   environmentTheme: 2
-  backgroundMusic: {fileID: 0}
+  backgroundMusic: {fileID: 8300000, guid: 0b1105d632244c7899d31fd707793cfc, type: 3}
+  bossPrefab: {fileID: 5702341349565340387, guid: 4a707823d3304998ba85ffd6471369e5, type: 3}
   waves:
   - {fileID: 11400000, guid: bd95bfae1cff15f468e2881877467c8e, type: 2}
   - {fileID: 11400000, guid: c6bcdda92d04f924b94403586faa1caa, type: 2}

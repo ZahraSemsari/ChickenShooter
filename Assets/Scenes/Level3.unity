@@ -264,6 +264,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 990000001}
+  - component: {fileID: 990000002}
   - component: {fileID: 673783932}
   - component: {fileID: 673783931}
   - component: {fileID: 673783930}
@@ -306,6 +308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveController
   eggPrefab: {fileID: 5984067161632042155, guid: e0a1ab3e5ed24af4db4b8e5600076e5c, type: 3}
   giftPrefab: {fileID: 6212680981163360711, guid: 486ac56da0367994ba8a3dbeb998e78e, type: 3}
+  foodPrefab: {fileID: 6212680981163360711, guid: 39c56919cfee47aa8f9601f0d077660f, type: 3}
 --- !u!114 &673783931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -595,6 +598,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3d30888b3aea87a4da7043a6ad5afff7, type: 3}
+--- !u!114 &990000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673783928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a301317bf9c3456b9ca49da986466a51, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CampaignUI
+--- !u!114 &990000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673783928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320aacb6c4c84fb29c1a125a6cc6fa45, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GamePresentation
+  farStars: {fileID: 21300000, guid: e5ec4fff5eba4532a7338f39aebc27fe, type: 3}
+  nearStars: {fileID: 21300000, guid: 92c6de244d234253a8a13e180346eeb6, type: 3}
+  panorama: {fileID: 21300000, guid: bfc500de2fed4f6090627b64924d120d, type: 3}
+  shot: {fileID: 8300000, guid: 4a83dccc73f4455cb9e4d17313797226, type: 3}
+  bomb: {fileID: 8300000, guid: bd421a210d9843efa1e88f1cb36ce711, type: 3}
+  cluck: {fileID: 8300000, guid: bb302d1457c8491f8f18307a6b77fbbc, type: 3}
+  pickup: {fileID: 8300000, guid: 5f65bd897c244946a799b5203cac651b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

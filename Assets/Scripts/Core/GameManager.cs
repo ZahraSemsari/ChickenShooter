@@ -39,7 +39,42 @@ public class GameManager : MonoBehaviour
 
     public int CurrentRoundNumber => currentWaveIndex + 1;
 
+    public const int FoodGoal = 10;
+    public int Food { get; private set; }
     public int Score => score;
+
+    public void CollectFood(int points)
+    {
+        AddScore(points);
+        Food++;
+        if (Food >= FoodGoal)
+        {
+            Food = 0;
+            AddBombs(1);
+        }
+        GameEvents.RaiseFoodChanged(Food);
+    }
+
+    public RunCheckpoint Capture(bool retry = false)
+    {
+        return new RunCheckpoint
+        {
+            version = 1, level = currentLevelData.LevelNumber, round = retry ? 0 : currentWaveIndex,
+            lives = retry ? 3 : lives, score = score, bombs = bombs, weapon = weaponPowerLevel, food = Food
+        };
+    }
+
+    public void Restore(RunCheckpoint data, LevelDataSO level)
+    {
+        currentLevelData = level;
+        currentWaveIndex = data.round;
+        score = data.score;
+        lives = data.lives;
+        bombs = data.bombs;
+        weaponPowerLevel = data.weapon;
+        Food = data.food;
+        PublishCurrentState();
+    }
 
     public int Lives => lives;
 
@@ -82,6 +117,7 @@ public class GameManager : MonoBehaviour
 
     private void PublishCurrentState()
     {
+        GameEvents.RaiseFoodChanged(Food);
         GameEvents.RaiseScoreChanged(score);
 
         GameEvents.RaiseLivesChanged(lives);
@@ -244,6 +280,7 @@ public class GameManager : MonoBehaviour
     public void ResetPlayerRun()
     {
         score = 0;
+        Food = 0;
 
         lives = 3;
 

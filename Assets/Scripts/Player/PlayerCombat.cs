@@ -72,6 +72,7 @@ public sealed class PlayerCombat : MonoBehaviour
             pool.Rent(weapon.ProjectilePrefab, position, go =>
                 go.GetComponent<PlayerProjectile>().Initialize(directions[i], weapon.ProjectileSpeed, weapon.Damage));
         }
+        GameEvents.Play(GameCue.Shot, transform.position);
         return directions.Length;
     }
     public bool UseBomb()
@@ -79,6 +80,8 @@ public sealed class PlayerCombat : MonoBehaviour
         if (GameManager.Instance.Lives <= 0 || !GameManager.Instance.TryUseBomb()) return false;
         foreach (var chicken in FindObjectsByType<ChickenController>()) chicken.Damage(float.MaxValue);
         foreach (var egg in FindObjectsByType<EggProjectile>()) egg.Damage(float.MaxValue);
+        foreach (var boss in FindObjectsByType<StageBoss>()) boss.Damage(boss.MaxHealth * 0.18f);
+        GameEvents.Play(GameCue.Bomb, transform.position);
         return true;
     }
     public bool ReceiveHit()

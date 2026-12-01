@@ -1,7 +1,6 @@
 
 using UnityEngine;
 
-// Visual themes of game levels
 public enum LevelTheme
 {
     EarthOrbit,
@@ -40,7 +39,8 @@ public class LevelDataSO : ScriptableObject
     private WaveDataSO[] waves;
 
 
-    // Read-only access
+    [SerializeField] private GameObject bossPrefab;
+    public GameObject BossPrefab => bossPrefab;
 
     public int LevelNumber => levelNumber;
 

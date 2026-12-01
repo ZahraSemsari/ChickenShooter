@@ -5,6 +5,8 @@ public sealed class WaveController : MonoBehaviour
 {
     [SerializeField] private GameObject eggPrefab;
     [SerializeField] private GameObject giftPrefab;
+    [SerializeField] private GameObject foodPrefab;
+    public GameObject FoodPrefab => foodPrefab;
     public GameObject EggPrefab => eggPrefab;
     public GameObject GiftPrefab => giftPrefab;
     private int living;
@@ -24,7 +26,7 @@ public sealed class WaveController : MonoBehaviour
             {
                 if (wave.Type == WaveType.Asteroid) go.GetComponent<AsteroidController>().Initialize(pool, wave);
                 else go.GetComponent<ChickenController>().Initialize(pool, wave,
-                    FormationCalculator.Position(wave.Formation, slotIndex, count, wave.FormationSpacing, halfWidth), player, eggPrefab, giftPrefab);
+                    FormationCalculator.Position(wave.Formation, slotIndex, count, wave.FormationSpacing, halfWidth), player, eggPrefab, giftPrefab, foodPrefab);
             });
             living++;
             item.Returned += Resolved;

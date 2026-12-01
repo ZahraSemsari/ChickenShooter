@@ -15,5 +15,6 @@ public sealed class WeaponGiftPickup : MonoBehaviour
         if (other.GetComponent<PlayerCombat>() == null || !GetComponent<PooledObject>().IsRented || GameManager.Instance.Lives <= 0) return;
         GetComponent<PooledObject>().Return();
         GameManager.Instance.UpgradeWeapon();
+        GameEvents.Play(GameCue.Pickup, transform.position);
     }
 }
